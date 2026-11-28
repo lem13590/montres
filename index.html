@@ -28,9 +28,9 @@ button{padding:10px 16px;border-radius:8px;border:1px solid var(--accent);backgr
 <form id="reglage" class="carte" hidden>
   <p><strong>Où sont les fiches pour cet appareil ?</strong></p>
   <p class="sous">Réglage fait une seule fois, mémorisé dans ce navigateur. Cette page ne contient aucune donnée sur vos montres.</p>
-  <label><input type="radio" name="mode" value="local" checked> Sur cet appareil (Python lancé ici) <span class="sous">http://127.0.0.1:5001</span></label>
+  <label><input type="radio" name="mode" value="local" checked> Sur cet appareil (Python lancé ici) <span class="sous">http://127.0.0.1:5000</span></label>
   <label><input type="radio" name="mode" value="autre"> Sur un autre appareil du réseau de la maison</label>
-  <input type="text" id="autre" inputmode="url" placeholder="http://192.168.1.50:5001" autocomplete="off">
+  <input type="text" id="autre" inputmode="url" placeholder="http://192.168.1.50:5000" autocomplete="off">
   <p id="erreur" role="alert"></p>
   <button type="submit">Enregistrer</button>
 </form>
@@ -41,7 +41,7 @@ button{padding:10px 16px;border-radius:8px;border:1px solid var(--accent);backgr
 <script>
 (function () {
   var CLE = 'serveur_fiches';
-  var LOCAL = 'http://127.0.0.1:5001';
+  var LOCAL = 'http://127.0.0.1:5000';   // app.py (étape 7 de la simplification : un seul port)
   var params = new URLSearchParams(location.search);
   var id = params.get('m');
   if (id !== null && !/^[A-Za-z0-9_-]{1,60}$/.test(id)) id = null;   // jamais autre chose qu'un identifiant de montre
@@ -74,7 +74,7 @@ button{padding:10px 16px;border-radius:8px;border:1px solid var(--accent);backgr
     e.preventDefault();
     var mode = formulaire.elements.mode.value;
     var serveur = mode === 'local' ? LOCAL : adresseValide(document.getElementById('autre').value);
-    if (!serveur) { document.getElementById('erreur').textContent = 'Adresse invalide. Exemple : http://192.168.1.50:5001'; return; }
+    if (!serveur) { document.getElementById('erreur').textContent = 'Adresse invalide. Exemple : http://192.168.1.50:5000'; return; }
     try { localStorage.setItem(CLE, serveur); } catch (err) {
       document.getElementById('erreur').textContent = 'Ce navigateur refuse de mémoriser le réglage.'; return;
     }
